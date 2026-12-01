@@ -597,13 +597,16 @@ def get_test_symbols():
     return test_symbols
 
 if __name__ == "__main__":
+    test_cases = False
     test_symbols = []
     start_date = "2020-01-01"
     end_date = '2026-09-28'
     all_symbols = get_daily_symbols()
     test_symbols = get_test_symbols()
     total = len(all_symbols)
-    
+    if test_cases: 
+        test_symbols = get_daily_symbols()
+
     if len(test_symbols)>0:
         bs.login()
         end_date = get_latest_trade_date()
